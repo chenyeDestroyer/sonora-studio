@@ -1,0 +1,80 @@
+[
+  {
+    "id": "night-radio",
+    "kind": "AUDIO",
+    "title": "午夜电台",
+    "description": "为深夜节目写一段开场白",
+    "prompt": "晚上好，欢迎收听午夜电台。城市的灯还亮着，留一盏给此刻听节目的你。",
+    "options": {
+      "speed": 0.9,
+      "seed": 217
+    },
+    "cover": "/art/night-radio.webp",
+    "sample": "/art/night-radio.mp3"
+  },
+  {
+    "id": "mountains",
+    "kind": "IMAGE",
+    "title": "雾山来信",
+    "description": "层叠山影与留白的水彩风景",
+    "prompt": "Chinese watercolor landscape on textured warm rice paper. Layers of misty pine-covered mountain ridges fading from jade green to pale gray, a tiny vermilion pavilion, quiet morning light, traditional brushwork, wide atmospheric composition.",
+    "options": {
+      "aspect": "4:3",
+      "steps": 2,
+      "seed": 1432
+    },
+    "cover": "/art/mountains.webp"
+  },
+  {
+    "id": "deep-sea",
+    "kind": "IMAGE",
+    "title": "深海生物志",
+    "description": "用水下微距记录一只发光水母",
+    "prompt": "Scientific underwater macro photograph of a single translucent moon jellyfish. Curved luminous cobalt blue bell and delicate flowing ivory tentacles in midnight teal water, side lighting, close crop, remarkable natural texture, underwater editorial photography.",
+    "options": {
+      "aspect": "3:4",
+      "steps": 3,
+      "seed": 311
+    },
+    "cover": "/art/deep-sea.webp"
+  },
+  {
+    "id": "gallery",
+    "kind": "AUDIO",
+    "title": "展厅漫游",
+    "description": "为一件展品配上中文导览",
+    "prompt": "我们现在来到展厅的中央。请走近这件玻璃作品，换一个角度，光线会在它的边缘留下不同的颜色。",
+    "options": {
+      "speed": 1,
+      "seed": 416
+    },
+    "cover": "/art/gallery.webp",
+    "sample": "/art/gallery.mp3"
+  },
+  {
+    "id": "eclipse",
+    "kind": "IMAGE",
+    "title": "日蚀观测站",
+    "description": "版画质感的黑色行星与橙红日冕",
+    "prompt": "Retro science fiction cover illustration, a huge black sun with a burning orange halo hanging low in a vermilion sky, silhouetted mountains, atmospheric grain, beautiful surreal eclipse. Screenprinted orange and charcoal black, bold simple composition, no lettering.",
+    "options": {
+      "aspect": "4:3",
+      "steps": 3,
+      "seed": 1208
+    },
+    "cover": "/art/eclipse.webp"
+  },
+  {
+    "id": "slow-read",
+    "kind": "AUDIO",
+    "title": "山间慢读",
+    "description": "把散文读成舒缓的睡前片段",
+    "prompt": "山路拐弯的地方，有一棵老松树。风穿过树梢，落在书页上。我停了一会儿，等远处的雾慢慢散去。",
+    "options": {
+      "speed": 0.8,
+      "seed": 629
+    },
+    "cover": "/art/slow-read.webp",
+    "sample": "/art/slow-read.mp3"
+  }
+]

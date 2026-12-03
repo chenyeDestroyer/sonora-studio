@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f211f">
+  <title>声绘 · 创作工作室</title>
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="preload" as="image" href="/art/eclipse.webp">
+  <script defer src="/studio.js"></script>
+  <script defer src="/campaign.js"></script>
+</head>
+<body>
+<a class="skip" href="#discover">跳至主要内容</a>
+<header class="topbar">
+  <div class="shell bar-inner">
+    <a class="brand" href="#discover" aria-label="声绘创作工作室首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong>声绘</strong><span class="brand-sub">创作工作室</span></a>
+    <nav aria-label="工作室导航">
+      <a href="#discover" aria-current="location">灵感发现</a><a href="#campaign">宣传助手</a><a href="#composer">创作台</a><a href="#library">我的作品</a><a href="#wallet">积分与订单</a>
+    </nav>
+    <div class="account"><span id="profile">访客</span><button id="account" type="button">登录 / 注册</button></div>
+  </div>
+</header>
+<main class="shell">
+  <section id="discover" class="hero" aria-labelledby="heroTitle">
+    <img class="hero-art" src="/art/eclipse.webp" alt="" fetchpriority="high">
+    <div class="hero-copy">
+      <div class="hero-meta"><span class="hot-dot"></span>编辑精选<span class="slash">/</span>图片模板</div>
+      <h1 id="heroTitle">日蚀观测站</h1>
+      <p id="heroDescription">版画质感的黑色行星与橙红日冕</p>
+      <div class="hero-actions"><button id="heroApply" class="action hot" type="button" disabled>做同款<span class="arrow" aria-hidden="true">↗</span></button><a href="#composer">进入创作台</a></div>
+    </div>
+    <span class="registration" aria-hidden="true"></span>
+  </section>
+  <section id="templates" aria-labelledby="templateHeading">
+    <div class="section-head">
+      <h2 id="templateHeading"><span class="section-mark" aria-hidden="true"></span>推荐模板</h2>
+      <div id="filters" class="filters" role="group" aria-label="筛选模板">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="IMAGE" aria-pressed="false">图片</button><button type="button" data-filter="AUDIO" aria-pressed="false">配音</button>
+      </div>
+    </div>
+    <div id="gallery" class="gallery" aria-busy="true">正在读取模板…</div>
+  </section>
+  <section id="campaign" class="panel-section" aria-labelledby="campaignHeading">
+    <div class="section-head"><h2 id="campaignHeading"><span class="section-mark" aria-hidden="true"></span>活动宣传助手</h2></div>
+    <div class="campaign-grid">
+      <div class="campaign-input">
+        <label for="campaignSelect">宣传素材</label>
+        <select id="campaignSelect"><option value="">新建一套素材</option></select>
+        <label id="briefLabel" for="campaignBrief">活动需求</label>
+        <textarea id="campaignBrief" maxlength="1000" rows="4" placeholder="为校园读书会做一张暖色竖版海报，时间是周五晚七点，再写一段十秒左右的配音。"></textarea>
+        <button id="makeDraft" class="action primary" type="button">生成草案</button>
+        <p id="campaignStatus" role="status" aria-live="polite">先审阅草案，确认生成时扣积分。</p>
+      </div>
+      <div class="campaign-output">
+        <div id="campaignAssets"></div>
+        <form id="campaignEdit" hidden>
+          <h3 id="campaignScope">确认素材</h3>
+          <fieldset id="posterFields"><label>图片模型<select id="campaignImageModel"><option value="">SD-Turbo（本地）</option></select></label><label>海报标题<input id="posterTitle" required maxlength="32"></label>
+          <label>活动信息<textarea id="posterDetails" maxlength="80" rows="2"></textarea></label>
+          <label>背景图提示词<textarea id="imagePrompt" required maxlength="1000" rows="3"></textarea></label>
+          <label>画幅<select id="posterAspect"><option>3:4</option><option>4:3</option><option>1:1</option></select></label></fieldset>
+          <fieldset id="voiceFields"><label>配音模型<select id="campaignAudioModel"><option value="">CosyVoice2（本地）</option></select></label><label>中文配音稿<textarea id="voiceScript" required maxlength="180" rows="3"></textarea></label></fieldset>
+          <button id="confirmDraft" class="action generate" type="submit">确认生成</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section id="composer" class="panel-section" aria-labelledby="composerHeading">
+    <div class="section-head"><h2 id="composerHeading"><span class="section-mark" aria-hidden="true"></span>创作台</h2><span id="draftSource" class="source"></span></div>
+    <form id="work">
+      <div class="writing">
+        <fieldset class="kinds"><legend class="sr-only">创作形式</legend>
+          <label><input type="radio" name="kind" value="IMAGE" checked><span>图片创作</span></label>
+          <label><input type="radio" name="kind" value="AUDIO"><span>中文配音</span></label>
+        </fieldset>
+        <div class="field-head"><label for="prompt" id="promptLabel">画面描述</label><output id="count" for="prompt">0 / 1000</output></div>
+        <textarea id="prompt" required rows="6" maxlength="1000" placeholder="描述主体、光线和构图，可使用英文提示词…"></textarea>
+      </div>
+      <div class="settings">
+        <h3>生成设置</h3>
+        <label>生成模型<select id="workModel"></select></label>
+        <div id="imageFields" class="field-pair">
+          <label>画幅比例<select id="aspect"><option value="1:1">方形 1:1</option><option value="4:3">横幅 4:3</option><option value="3:4">竖幅 3:4</option></select></label>
+          <label>生成步数<select id="steps"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        </div>
+        <div id="audioFields" hidden><label>朗读语速<select id="speed"><option value="0.8">0.8 倍</option><option value="0.9">0.9 倍</option><option value="1">1.0 倍</option><option value="1.1">1.1 倍</option><option value="1.2">1.2 倍</option></select></label></div>
+        <label for="seed">随机种子 <span class="optional">选填</span></label>
+        <input id="seed" type="number" title="种子控制生成的随机起点，沿用同一个数值可让结果更接近。" aria-describedby="seedHelp" min="0" max="2147483647" step="1" inputmode="numeric" placeholder="留空由模型决定">
+        <span id="seedHelp" class="sr-only">种子控制生成的随机起点，沿用同一个数值可让结果更接近。</span>
+        <button class="action generate" type="submit"><span>生成作品</span><span id="cost">2 积分</span></button>
+      </div>
+    </form>
+  </section>
+  <section id="library" class="panel-section" aria-labelledby="libraryHeading">
+    <div class="section-head"><h2 id="libraryHeading"><span class="section-mark" aria-hidden="true"></span>我的作品</h2><button id="refresh" class="plain" type="button">刷新</button></div>
+    <div id="works" class="ledger">登录后可查看生成进度和作品。</div>
+  </section>
+  <section id="wallet" class="panel-section" aria-labelledby="walletHeading">
+    <div class="section-head"><h2 id="walletHeading"><span class="section-mark" aria-hidden="true"></span>积分与订单</h2></div>
+    <div class="wallet-grid"><section><h3>限量创作包</h3><div id="packs">正在读取活动…</div></section><section><h3>我的订单</h3><div id="orders" class="ledger">登录后可查看和支付订单。</div></section></div>
+    <section class="bestsellers" aria-labelledby="rankingTitle">
+      <div class="section-head"><h3 id="rankingTitle">近 7 天创作包热销榜</h3><small id="rankingTime"></small></div>
+      <ol id="rankingList"></ol>
+      <p id="rankingStatus" role="status">正在读取销量…</p>
+    </section>
+  </section>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="authHeading">
+  <form id="auth">
+    <div class="modal-head"><h2 id="authHeading">创作者账号</h2><button type="button" id="dismiss" class="icon-btn" aria-label="关闭">×</button></div>
+    <label for="username">用户名</label><input id="username" autofocus required minlength="3" maxlength="48" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="3 至 48 位字母、数字或下划线">
+    <label for="password">密码</label><input id="password" type="password" minlength="8" maxlength="72" required autocomplete="current-password" placeholder="至少 8 位">
+    <output id="authError" aria-live="polite"></output>
+    <div class="actions"><button class="action primary" value="login">登录</button><button class="action outline" value="register">注册并登录</button></div>
+  </form>
+</dialog>
+</body>
+</html>
